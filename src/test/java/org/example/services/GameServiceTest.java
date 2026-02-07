@@ -53,15 +53,7 @@ public class GameServiceTest {
                 maskField
         );
 
-        when(minesweeperGameUtils.initField(
-                newGameRequestDto.getWidth(),
-                newGameRequestDto.getHeight(),
-                newGameRequestDto.getMinesCount()
-        )).thenReturn(mainField);
-        when(minesweeperGameUtils.createMask(
-                newGameRequestDto.getWidth(),
-                newGameRequestDto.getHeight()
-        )).thenReturn(maskField);
+        when(minesweeperGameUtils.createGameEntity(newGameRequestDto)).thenReturn(game);
 
         gameService.createGame(newGameRequestDto);
         verify(gameRepository).save(game);

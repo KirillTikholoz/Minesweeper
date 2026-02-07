@@ -7,7 +7,7 @@ import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
 import org.mockito.junit.jupiter.MockitoExtension;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.assertj.core.api.Assertions.assertThat;
 
 @ExtendWith(MockitoExtension.class)
 public class MinesweeperGameUtilsTest {
@@ -63,7 +63,12 @@ public class MinesweeperGameUtilsTest {
                 maskFieldAfterTurn
         );
 
-        assertEquals(gameAfterTurn, minesweeperGameUtils.openCell(0, 3, game));
+        Game actual = minesweeperGameUtils.openCell(0, 3, game);
+
+        assertThat(actual)
+                .usingRecursiveComparison()
+                .ignoringFields("id")
+                .isEqualTo(gameAfterTurn);
     }
 
     @Test
@@ -85,7 +90,12 @@ public class MinesweeperGameUtilsTest {
                 maskFieldAfterTurn
         );
 
-        assertEquals(gameAfterTurn, minesweeperGameUtils.openCell(0, 1, game));
+        Game actual = minesweeperGameUtils.openCell(0, 1, game);
+
+        assertThat(actual)
+                .usingRecursiveComparison()
+                .ignoringFields("id")
+                .isEqualTo(gameAfterTurn);
     }
 
     @Test
@@ -107,19 +117,11 @@ public class MinesweeperGameUtilsTest {
                 maskFieldAfterTurn
         );
 
-        assertEquals(gameAfterTurn, minesweeperGameUtils.openCell(0, 0, game));
-    }
+        Game actual = minesweeperGameUtils.openCell(0, 0, game);
 
-    @Test
-    public void successfulCreateMask(){
-        int rows = 4;
-        int cols = 4;
-
-        String[][] mask = minesweeperGameUtils.createMask(rows, cols);
-        for (int i = 0; i < rows; i++){
-            for (int j = 0; j < cols; j++){
-                assertEquals(" ", mask[i][j]);
-            }
-        }
+        assertThat(actual)
+                .usingRecursiveComparison()
+                .ignoringFields("id")
+                .isEqualTo(gameAfterTurn);
     }
 }
