@@ -1,6 +1,7 @@
 package org.example.utils;
 
 import lombok.RequiredArgsConstructor;
+import org.example.dtos.NewGameRequestDto;
 import org.example.entities.Game;
 import org.springframework.stereotype.Component;
 
@@ -9,6 +10,32 @@ import java.util.Random;
 @Component
 @RequiredArgsConstructor
 public class MinesweeperGameUtils {
+
+    public Game createGameEntity(NewGameRequestDto newGameRequestDto){
+        Game game = new Game();
+        game.setWidth(newGameRequestDto.getWidth());
+        game.setHeight(newGameRequestDto.getHeight());
+        game.setMinesCount(newGameRequestDto.getMinesCount());
+        game.setCompleted(false);
+        game.setCountFreeCells(
+                newGameRequestDto.getWidth() * newGameRequestDto.getHeight() - newGameRequestDto.getMinesCount()
+        );
+        return game;
+    }
+    public void initGameFields(NewGameRequestDto newGameRequestDto, Game game){
+        String[][] newMainField = initField(
+                newGameRequestDto.getWidth(),
+                newGameRequestDto.getHeight(),
+                newGameRequestDto.getMinesCount()
+        );
+        String[][] newMaskField = createMask(
+                newGameRequestDto.getWidth(),
+                newGameRequestDto.getHeight()
+        );
+        game.setMainField(newMainField);
+        game.setMaskField(newMaskField);
+    }
+
     private void initWithZeros(int rows, int cols, String[][] field){
         for (int i = 0; i < rows; i++) {
             for (int j = 0; j < cols; j++) {
@@ -102,7 +129,7 @@ public class MinesweeperGameUtils {
         }
     }
 
-    public String[][] initField(int rows, int cols, int mines){
+    private String[][] initField(int rows, int cols, int mines){
         String[][] field = new String[rows][cols];
 
         initWithZeros(rows, cols, field);
@@ -112,7 +139,7 @@ public class MinesweeperGameUtils {
         return field;
     }
 
-    public String[][] createMask(int rows, int cols){
+    private String[][] createMask(int rows, int cols){
         String[][] mask = new String[rows][cols];
         for (int i = 0; i < rows; i++) {
             for (int j = 0; j < cols; j++) {
